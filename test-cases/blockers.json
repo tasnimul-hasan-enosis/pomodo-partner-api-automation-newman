@@ -1,0 +1,20 @@
+{
+  "_readme": "Flip a blocker's status to 'resolved' when it is answered/delivered. Tests blocked by it start running automatically (Playwright, k6) or after `npm run postman:build` (Postman). Run `npm run sync` to refresh the test-case files.",
+  "layerFeature": {
+    "API": ["FEAT-API"],
+    "UI": ["FEAT-UI"],
+    "E2E": ["FEAT-API", "FEAT-UI"],
+    "PERF": ["FEAT-API"]
+  },
+  "blockers": {
+    "FEAT-API": { "type": "feature", "status": "open", "description": "Partner Inventory API (GET /api/v1/partners/inventory) deployed to QA" },
+    "FEAT-UI": { "type": "feature", "status": "open", "description": "Tech User Config > API tab and Company Details > API Info deployed to QA" },
+    "Q-09": { "type": "query", "status": "open", "description": "Caching / TTL / invalidation of inventory data" },
+    "Q-11": { "type": "query", "status": "open", "description": "What 'inventory settings' on the partner panel are" },
+    "Q-12": { "type": "query", "status": "open", "description": "Exact 400/404/405, HTTP-vs-HTTPS and Retry-After behaviour and error.code values" },
+    "Q-14": { "type": "query", "status": "open", "description": "CPU / bandwidth thresholds for the 50-store load test and polling interval (Q-13)" },
+    "Q-15": { "type": "query", "status": "open", "description": "Exact conditions and wording of 403 responses" },
+    "Q-16": { "type": "query", "status": "open", "description": "NEW: unit/format of flat-amount taxes (only percentage was answered in Q-03)" },
+    "TD-01": { "type": "test-data", "status": "open", "description": "Test-data strategy decided (UI-created vs API/DB seeding, 5,000-product store)" }
+  }
+}

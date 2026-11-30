@@ -1,0 +1,26 @@
+{
+  "name": "pomodo-partner-api-automation",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Playwright + Postman/Newman + k6 automation suite for the Pomodo Partner API (City Hive inventory integration)",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "postman:build": "tsx scripts/build-postman-collection.ts",
+    "test:api": "tsx scripts/run-newman.ts",
+    "test:ui": "playwright test",
+    "test:perf": "tsx scripts/run-k6.ts",
+    "bugs:api": "tsx scripts/bug-reports-from-api.ts",
+    "sync": "tsx scripts/sync-test-cases.ts",
+    "test:all": "tsx scripts/run-all.ts",
+    "report": "playwright show-report reports/playwright-html",
+    "pw:install": "playwright install chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "@types/node": "^22.0.0",
+    "dotenv": "^16.4.5",
+    "newman": "^6.2.1",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

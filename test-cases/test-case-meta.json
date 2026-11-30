@@ -1,0 +1,505 @@
+{
+  "_readme": "Machine-readable metadata for each case in Test-Cases.md (the Markdown stays in the agreed format). Layer: UI | API | E2E | PERF. blockedBy: open items from blockers.json that must be resolved first.",
+  "cases": {
+    "01-PAI-TAB-01": {
+      "legacyId": "TC-UI-001",
+      "layer": "UI",
+      "priority": "P1",
+      "requirement": "Tech User Config > API tab",
+      "blockedBy": []
+    },
+    "02-PAI-TAB-02": {
+      "legacyId": "TC-UI-002",
+      "layer": "UI",
+      "priority": "P1",
+      "requirement": "Tech User Config > Add Partner",
+      "blockedBy": []
+    },
+    "03-PAI-TAB-03": {
+      "legacyId": "TC-UI-003",
+      "layer": "UI",
+      "priority": "P1",
+      "requirement": "Partner panel > Enabled toggle (off by default)",
+      "blockedBy": []
+    },
+    "04-PAI-TAB-04": {
+      "legacyId": "TC-UI-004",
+      "layer": "UI",
+      "priority": "P1",
+      "requirement": "Partner panel > Enabled toggle",
+      "blockedBy": []
+    },
+    "05-PAI-TAB-05": {
+      "legacyId": "TC-UI-005",
+      "layer": "UI",
+      "priority": "P2",
+      "requirement": "Enabled Endpoints (Customers/Transactions coming soon)",
+      "blockedBy": []
+    },
+    "06-PAI-TAB-06": {
+      "legacyId": "TC-UI-010",
+      "layer": "UI",
+      "priority": "P1",
+      "requirement": "Partner panel > Remove Partner",
+      "blockedBy": []
+    },
+    "07-PAI-TAB-07": {
+      "legacyId": "TC-UI-011",
+      "layer": "UI",
+      "priority": "P3",
+      "requirement": "Partner panel > Inventory settings; Q-11",
+      "blockedBy": [
+        "Q-11"
+      ]
+    },
+    "08-PAI-KEY-01": {
+      "legacyId": "TC-UI-006",
+      "layer": "UI",
+      "priority": "P1",
+      "requirement": "Key management > Generate",
+      "blockedBy": []
+    },
+    "09-PAI-KEY-02": {
+      "legacyId": "TC-UI-007",
+      "layer": "UI",
+      "priority": "P1",
+      "requirement": "Key management > Show",
+      "blockedBy": []
+    },
+    "10-PAI-KEY-03": {
+      "legacyId": "TC-UI-008",
+      "layer": "UI",
+      "priority": "P1",
+      "requirement": "Key management > Regenerate",
+      "blockedBy": []
+    },
+    "11-PAI-KEY-04": {
+      "legacyId": "TC-UI-009",
+      "layer": "UI",
+      "priority": "P1",
+      "requirement": "Key management > Revoke",
+      "blockedBy": []
+    },
+    "12-PAI-INF-01": {
+      "legacyId": "TC-UI-012",
+      "layer": "UI",
+      "priority": "P2",
+      "requirement": "Company Details > API Info placement",
+      "blockedBy": []
+    },
+    "13-PAI-INF-02": {
+      "legacyId": "TC-UI-013",
+      "layer": "UI",
+      "priority": "P1",
+      "requirement": "Company Details > API Info content",
+      "blockedBy": [
+        "TD-01"
+      ]
+    },
+    "14-PAI-INF-03": {
+      "legacyId": "TC-UI-014",
+      "layer": "UI",
+      "priority": "P1",
+      "requirement": "Company Details > API Info (read-only, contact support)",
+      "blockedBy": [
+        "TD-01"
+      ]
+    },
+    "15-PAI-INF-04": {
+      "legacyId": "TC-UI-015",
+      "layer": "UI",
+      "priority": "P2",
+      "requirement": "Company Details > API Info > Copy",
+      "blockedBy": [
+        "TD-01"
+      ]
+    },
+    "16-PAI-RSP-01": {
+      "legacyId": "TC-API-001",
+      "layer": "API",
+      "priority": "P1",
+      "requirement": "Endpoint > Response; Q-02",
+      "blockedBy": []
+    },
+    "17-PAI-RSP-02": {
+      "legacyId": "TC-API-002",
+      "layer": "API",
+      "priority": "P1",
+      "requirement": "Endpoint > Response",
+      "blockedBy": []
+    },
+    "18-PAI-RSP-03": {
+      "legacyId": "TC-API-015",
+      "layer": "API",
+      "priority": "P2",
+      "requirement": "Technical notes (gzip)",
+      "blockedBy": []
+    },
+    "19-PAI-FLD-01": {
+      "legacyId": "TC-API-003",
+      "layer": "API",
+      "priority": "P1",
+      "requirement": "Data mapping table; Q-04; Q-10",
+      "blockedBy": []
+    },
+    "20-PAI-FLD-02": {
+      "legacyId": "TC-API-004",
+      "layer": "API",
+      "priority": "P2",
+      "requirement": "Data mapping table (sku / item_code as text)",
+      "blockedBy": []
+    },
+    "21-PAI-FLD-03": {
+      "legacyId": "TC-API-010",
+      "layer": "API",
+      "priority": "P1",
+      "requirement": "Q-10",
+      "blockedBy": []
+    },
+    "22-PAI-FLD-04": {
+      "legacyId": "TC-API-013",
+      "layer": "API",
+      "priority": "P2",
+      "requirement": "Data mapping table",
+      "blockedBy": []
+    },
+    "23-PAI-FLD-05": {
+      "legacyId": "TC-API-014",
+      "layer": "API",
+      "priority": "P1",
+      "requirement": "\"sku stays the same\"",
+      "blockedBy": []
+    },
+    "24-PAI-TAX-01": {
+      "legacyId": "TC-API-005",
+      "layer": "API",
+      "priority": "P1",
+      "requirement": "Data mapping table > taxes; Q-03",
+      "blockedBy": []
+    },
+    "25-PAI-TAX-02": {
+      "legacyId": "TC-API-006",
+      "layer": "API",
+      "priority": "P1",
+      "requirement": "Q-03",
+      "blockedBy": [
+        "TD-01"
+      ]
+    },
+    "26-PAI-TAX-03": {
+      "legacyId": "TC-API-007",
+      "layer": "API",
+      "priority": "P2",
+      "requirement": "Data mapping table > taxes; Q-03 (partially answered)",
+      "blockedBy": [
+        "Q-16",
+        "TD-01"
+      ]
+    },
+    "27-PAI-PRC-01": {
+      "legacyId": "TC-API-008",
+      "layer": "API",
+      "priority": "P1",
+      "requirement": "Data mapping table > prices; Q-08",
+      "blockedBy": []
+    },
+    "28-PAI-PRC-02": {
+      "legacyId": "TC-API-009",
+      "layer": "API",
+      "priority": "P1",
+      "requirement": "Data mapping table > prices",
+      "blockedBy": [
+        "TD-01"
+      ]
+    },
+    "29-PAI-INV-01": {
+      "legacyId": "TC-API-011",
+      "layer": "API",
+      "priority": "P1",
+      "requirement": "Acceptance criteria (all products always returned); Q-05; Q-06",
+      "blockedBy": [
+        "TD-01"
+      ]
+    },
+    "30-PAI-INV-02": {
+      "legacyId": "TC-API-012",
+      "layer": "API",
+      "priority": "P2",
+      "requirement": "Acceptance criteria (no filtering of stock)",
+      "blockedBy": [
+        "TD-01"
+      ]
+    },
+    "31-PAI-AUT-01": {
+      "legacyId": "TC-API-017",
+      "layer": "API",
+      "priority": "P1",
+      "requirement": "Authentication",
+      "blockedBy": []
+    },
+    "32-PAI-AUT-02": {
+      "legacyId": "TC-API-018",
+      "layer": "API",
+      "priority": "P1",
+      "requirement": "Authentication",
+      "blockedBy": []
+    },
+    "33-PAI-AUT-03": {
+      "legacyId": "TC-API-019",
+      "layer": "API",
+      "priority": "P1",
+      "requirement": "Key lifecycle (revoke)",
+      "blockedBy": [
+        "TD-01"
+      ]
+    },
+    "34-PAI-AUT-04": {
+      "legacyId": "TC-API-021",
+      "layer": "API",
+      "priority": "P2",
+      "requirement": "Security (keys travel in headers only)",
+      "blockedBy": []
+    },
+    "35-PAI-ACC-01": {
+      "legacyId": "TC-API-022",
+      "layer": "API",
+      "priority": "P1",
+      "requirement": "Errors table (403); Q-15",
+      "blockedBy": [
+        "Q-15",
+        "TD-01"
+      ]
+    },
+    "36-PAI-ACC-02": {
+      "legacyId": "TC-API-023",
+      "layer": "API",
+      "priority": "P1",
+      "requirement": "Errors table (403); Q-15",
+      "blockedBy": [
+        "Q-15",
+        "TD-01"
+      ]
+    },
+    "37-PAI-ACC-03": {
+      "legacyId": "TC-API-024",
+      "layer": "API",
+      "priority": "P2",
+      "requirement": "Errors table (403); Q-15",
+      "blockedBy": [
+        "Q-15",
+        "TD-01"
+      ]
+    },
+    "38-PAI-ACC-04": {
+      "legacyId": "TC-API-025",
+      "layer": "API",
+      "priority": "P3",
+      "requirement": "Q-15",
+      "blockedBy": [
+        "Q-15",
+        "TD-01"
+      ]
+    },
+    "39-PAI-SEC-01": {
+      "legacyId": "TC-API-016",
+      "layer": "API",
+      "priority": "P1",
+      "requirement": "Security / data scope",
+      "blockedBy": []
+    },
+    "40-PAI-SEC-02": {
+      "legacyId": "TC-API-026",
+      "layer": "API",
+      "priority": "P1",
+      "requirement": "Security / key isolation; Q-07 (assumption A-01)",
+      "blockedBy": [
+        "TD-01"
+      ]
+    },
+    "41-PAI-ERR-01": {
+      "legacyId": "TC-API-020",
+      "layer": "API",
+      "priority": "P2",
+      "requirement": "Error format",
+      "blockedBy": []
+    },
+    "42-PAI-ERR-02": {
+      "legacyId": "TC-API-027",
+      "layer": "API",
+      "priority": "P2",
+      "requirement": "Security (HTTPS only); Q-12",
+      "blockedBy": [
+        "Q-12"
+      ]
+    },
+    "43-PAI-ERR-03": {
+      "legacyId": "TC-API-028",
+      "layer": "API",
+      "priority": "P2",
+      "requirement": "Read-only endpoint; Q-12",
+      "blockedBy": [
+        "Q-12"
+      ]
+    },
+    "44-PAI-ERR-04": {
+      "legacyId": "TC-API-029",
+      "layer": "API",
+      "priority": "P3",
+      "requirement": "Errors; Q-12",
+      "blockedBy": [
+        "Q-12"
+      ]
+    },
+    "45-PAI-ERR-05": {
+      "legacyId": "TC-API-030",
+      "layer": "API",
+      "priority": "P3",
+      "requirement": "Errors; Q-12 (optional paging params undecided)",
+      "blockedBy": [
+        "Q-12"
+      ]
+    },
+    "46-PAI-LIF-01": {
+      "legacyId": "TC-E2E-001",
+      "layer": "E2E",
+      "priority": "P1",
+      "requirement": "Key management + Endpoint",
+      "blockedBy": []
+    },
+    "47-PAI-LIF-02": {
+      "legacyId": "TC-E2E-002",
+      "layer": "E2E",
+      "priority": "P1",
+      "requirement": "Key management > Regenerate",
+      "blockedBy": []
+    },
+    "48-PAI-LIF-03": {
+      "legacyId": "TC-E2E-003",
+      "layer": "E2E",
+      "priority": "P1",
+      "requirement": "Key management > Revoke",
+      "blockedBy": []
+    },
+    "49-PAI-LIF-04": {
+      "legacyId": "TC-E2E-004",
+      "layer": "E2E",
+      "priority": "P1",
+      "requirement": "Enabled toggle; Errors table (403)",
+      "blockedBy": []
+    },
+    "50-PAI-LIF-05": {
+      "legacyId": "TC-E2E-005",
+      "layer": "E2E",
+      "priority": "P1",
+      "requirement": "Partner panel > Remove Partner",
+      "blockedBy": []
+    },
+    "51-PAI-LIF-06": {
+      "legacyId": "TC-E2E-006",
+      "layer": "E2E",
+      "priority": "P2",
+      "requirement": "Company Details > API Info",
+      "blockedBy": [
+        "TD-01"
+      ]
+    },
+    "52-PAI-LIF-07": {
+      "legacyId": "TC-E2E-007",
+      "layer": "E2E",
+      "priority": "P2",
+      "requirement": "Key's last used",
+      "blockedBy": []
+    },
+    "53-PAI-FRS-01": {
+      "legacyId": "TC-E2E-008",
+      "layer": "E2E",
+      "priority": "P1",
+      "requirement": "Inventory freshness; Q-09",
+      "blockedBy": [
+        "Q-09",
+        "TD-01"
+      ]
+    },
+    "54-PAI-FRS-02": {
+      "legacyId": "TC-E2E-009",
+      "layer": "E2E",
+      "priority": "P1",
+      "requirement": "Prices per store (Q-08); Q-09",
+      "blockedBy": [
+        "Q-09",
+        "TD-01"
+      ]
+    },
+    "55-PAI-FRS-03": {
+      "legacyId": "TC-E2E-010",
+      "layer": "E2E",
+      "priority": "P2",
+      "requirement": "Acceptance criteria (sale dates); Q-09",
+      "blockedBy": [
+        "Q-09",
+        "TD-01"
+      ]
+    },
+    "56-PAI-FRS-04": {
+      "legacyId": "TC-E2E-011",
+      "layer": "E2E",
+      "priority": "P1",
+      "requirement": "Q-04",
+      "blockedBy": [
+        "TD-01"
+      ]
+    },
+    "57-PAI-PRF-01": {
+      "legacyId": "TC-PERF-001",
+      "layer": "PERF",
+      "priority": "P1",
+      "requirement": "Performance requirements",
+      "blockedBy": [
+        "TD-01"
+      ]
+    },
+    "58-PAI-PRF-02": {
+      "legacyId": "TC-PERF-002",
+      "layer": "PERF",
+      "priority": "P2",
+      "requirement": "Performance requirements (payload size; gzip)",
+      "blockedBy": [
+        "TD-01"
+      ]
+    },
+    "59-PAI-PRF-03": {
+      "legacyId": "TC-PERF-003",
+      "layer": "PERF",
+      "priority": "P1",
+      "requirement": "Rate limiting (60/min)",
+      "blockedBy": []
+    },
+    "60-PAI-PRF-04": {
+      "legacyId": "TC-PERF-004",
+      "layer": "PERF",
+      "priority": "P1",
+      "requirement": "Load requirements (50 stores / 15-minute polling); Q-13; Q-14",
+      "blockedBy": [
+        "Q-14",
+        "TD-01"
+      ]
+    },
+    "61-PAI-PRF-05": {
+      "legacyId": "TC-PERF-005",
+      "layer": "PERF",
+      "priority": "P2",
+      "requirement": "Load requirements (growth); Q-14",
+      "blockedBy": [
+        "Q-14",
+        "TD-01"
+      ]
+    },
+    "62-PAI-PRF-06": {
+      "legacyId": "TC-PERF-006",
+      "layer": "PERF",
+      "priority": "P2",
+      "requirement": "Availability baseline",
+      "blockedBy": []
+    }
+  }
+}

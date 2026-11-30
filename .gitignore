@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Secrets - NEVER commit (use .env.example as the template)
+.env
+.env.*
+!.env.example
+.auth/                      # saved login sessions (cookies/tokens)
+
+# Generated run output (screenshots, videos, traces, bug reports can contain data/tokens)
+reports/
+test-results/
+playwright-report/
+blob-report/
+
+# Postman: never commit exported environments that contain real values
+postman/environments/*.local.json
+postman/*.postman_globals.json
+
+# Logs / OS / IDE
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

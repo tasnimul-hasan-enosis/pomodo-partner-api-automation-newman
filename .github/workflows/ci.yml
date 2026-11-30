@@ -1,0 +1,117 @@
+name: Partner API automation
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 2 * * *'        # nightly: includes k6
+  workflow_dispatch:
+
+env:
+  BASE_URL: ${{ vars.BASE_URL || 'https://qa.pomodocloud.com/' }}
+  API_BASE_URL: ${{ vars.API_BASE_URL }}
+  TECH_CONFIG_PATH: ${{ vars.TECH_CONFIG_PATH }}
+  COMPANY_DETAILS_PATH: ${{ vars.COMPANY_DETAILS_PATH }}
+  TECH_USER: ${{ secrets.TECH_USER }}
+  TECH_PASSWORD: ${{ secrets.TECH_PASSWORD }}
+  MERCHANT_USER: ${{ secrets.MERCHANT_USER }}
+  MERCHANT_PASSWORD: ${{ secrets.MERCHANT_PASSWORD }}
+  API_KEY_A: ${{ secrets.API_KEY_A }}
+  API_KEY_B: ${{ secrets.API_KEY_B }}
+  API_KEY_REVOKED: ${{ secrets.API_KEY_REVOKED }}
+  API_KEY_PARTNER_DISABLED: ${{ secrets.API_KEY_PARTNER_DISABLED }}
+  API_KEY_ENDPOINT_DISABLED: ${{ secrets.API_KEY_ENDPOINT_DISABLED }}
+  API_KEY_PARTNER_GLOBALLY_DISABLED: ${{ secrets.API_KEY_PARTNER_GLOBALLY_DISABLED }}
+  API_KEYS: ${{ secrets.API_KEYS }}
+  API_KEY_5000: ${{ secrets.API_KEY_5000 }}
+
+jobs:
+  api:
+    name: API (Postman / Newman)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test:api
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: results-api, path: reports/newman-results.json, if-no-files-found: ignore }
+
+  ui:
+    name: UI + E2E (Playwright, Chromium)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:ui
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-ui
+          path: |
+            reports/playwright-results.json
+            reports/playwright-html
+            reports/bug-reports/playwright
+          if-no-files-found: ignore
+
+  perf:
+    name: Performance (k6) - nightly / manual
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: grafana/setup-k6-action@v1
+      - run: npm ci
+      - run: npm run test:perf
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: results-perf, path: reports/k6, if-no-files-found: ignore }
+
+  report:
+    name: Bug reports + test-case sync
+    needs: [api, ui, perf]
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    permissions: { contents: write, pull-requests: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with: { path: /tmp/results }
+        continue-on-error: true
+      - name: Place results where the scripts expect them
+        run: |
+          mkdir -p reports/k6
+          cp /tmp/results/results-api/newman-results.json reports/ 2>/dev/null || true
+          cp /tmp/results/results-ui/playwright-results.json reports/ 2>/dev/null || true
+          cp -r /tmp/results/results-perf/. reports/k6/ 2>/dev/null || true
+          mkdir -p reports/bug-reports
+          cp -r /tmp/results/results-ui/bug-reports/playwright reports/bug-reports/ 2>/dev/null || true
+      - run: npm run bugs:api
+      - run: npm run sync
+      - name: Publish all bug reports (UI + API + perf)
+        uses: actions/upload-artifact@v4
+        with: { name: bug-reports, path: reports/bug-reports, if-no-files-found: ignore }
+      - name: Open PR with updated test cases
+        if: github.ref == 'refs/heads/main'
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: chore/sync-test-cases
+          commit-message: 'chore: sync test-case status from automation results'
+          title: 'chore: sync test-case status'
+          body: 'Automated update of test-cases/traceability-matrix.md. Review before merging.'
+          add-paths: test-cases/traceability-matrix.md
