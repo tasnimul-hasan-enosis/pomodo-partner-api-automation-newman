@@ -1,5 +1,7 @@
 # Pomodo Partner API — Automation Suite
 
+> New here? Read [`docs/WORKFLOW.md`](docs/WORKFLOW.md) first: structure, ID rules, and what to do in each situation.
+
 Automation for the **City Hive Integration – Inventory API** (`GET /api/v1/partners/inventory`) and its two admin screens.
 
 | Layer | Tool | Lives in | Covers |
